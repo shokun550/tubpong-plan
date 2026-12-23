@@ -176,7 +176,7 @@
   <div class="hero" id="home">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="กลับหน้าแรก"><span class="brand-icon">🌊</span> TUBPONG <span style="font-weight:300;opacity:.8">TRIP</span></a>
-      <nav class="desktop-nav" aria-label="เมนูหลัก"><a href="#home">HOME</a><a href="#overview">OVERVIEW</a><a href="#photos">PHOTOS</a><a href="#schedule">ITINERARY</a><a href="#reminder">REMINDER</a></nav>
+      <nav class="desktop-nav" aria-label="เมนูหลัก"><a href="#home">HOME</a><a href="#overview">OVERVIEW</a><a href="#map">MAP</a><a href="#photos">PHOTOS</a><a href="#schedule">ITINERARY</a><a href="#reminder">REMINDER</a></nav>
       <span class="date-pill">31 DEC — 02 JAN ✦</span>
     </header>
     <div class="hero-inner">
@@ -205,10 +205,24 @@
       <p class="section-intro">ทริปตุ๊บป่อง — จากสี่แยกหนองชาก ไป Baan-Dong Villa หมู่บ้านไร้แผ่นดิน</p>
       <div class="info-strip">
         <div class="info-cell"><span>📍 จุดเริ่มต้น</span><strong>สี่แยกหนองชาก</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B9%81%E0%B8%A2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%81" target="_blank" rel="noopener">ค้นหาในแผนที่ ↗</a></div>
-        <div class="info-cell"><span>🏡 จุดหมาย</span><strong>Baan-Dong Villa</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Baan%20Dong%20Villa%20%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B9%89%E0%B8%87" target="_blank" rel="noopener">ค้นหาในแผนที่ ↗</a></div>
+        <div class="info-cell"><span>🏡 จุดหมาย</span><strong>Baan-Dong Villa</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Baan-Dong%20Villa%2056/1%20%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%202%20%E0%B8%95%E0%B8%B3%E0%B8%9A%E0%B8%A5%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%8A%E0%B8%B1%E0%B8%99%20%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%82%E0%B8%A5%E0%B8%B8%E0%B8%87%20%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener">ค้นหาในแผนที่ ↗</a></div>
         <div class="info-cell"><span>📅 ช่วงเวลา</span><strong>31 ธ.ค. – 2 ม.ค.</strong></div>
         <div class="info-cell warn"><span>⏰ ห้ามพลาด</span><strong>2 ม.ค. กลับฝั่ง 10:30</strong><span style="margin:8px 0 0">เลทปรับชั่วโมงละ 1,000 บาท</span></div>
       </div>
+    </div></section>
+    <section class="section" id="map" style="padding-top:0"><div class="container">
+      <div class="section-kicker">✦ THE ROUTE</div><h2>แผนที่ 3 มิติ</h2>
+      <p class="section-intro">ลากเพื่อหมุน กดจุดแวะเพื่อซูมเข้าไปดู</p>
+      <div class="map-frame">
+        <canvas role="img" aria-label="แผนที่เส้นทางจากสี่แยกหนองชาก แวะกินข้าวเช้า ไปท่าเรือ แล้วนั่งเรือไปบ้านด้ง"></canvas>
+        <div class="map-tools"><button type="button" data-act="in" aria-label="ซูมเข้า">＋</button><button type="button" data-act="out" aria-label="ซูมออก">－</button><button type="button" data-act="left" aria-label="หมุนซ้าย">↺</button><button type="button" data-act="right" aria-label="หมุนขวา">↻</button><button type="button" data-act="reset" aria-label="กลับมุมมองเดิม">⌂</button></div>
+        <p class="map-note" aria-live="polite">แตะจุดแวะด้านล่างเพื่อซูมเข้าไปดู</p>
+      </div>
+      <div class="map-stops">
+        <button type="button" data-stop aria-pressed="false">📍 สี่แยกหนองชาก</button><button type="button" data-stop aria-pressed="false">🍚 ข้าวเช้า</button><button type="button" data-stop aria-pressed="false">⚓ ท่าเรือ</button><button type="button" data-stop aria-pressed="false">🏡 บ้านด้ง</button>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Baan-Dong%20Villa%2056/1%20%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%202%20%E0%B8%95%E0%B8%B3%E0%B8%9A%E0%B8%A5%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%8A%E0%B8%B1%E0%B8%99%20%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%82%E0%B8%A5%E0%B8%B8%E0%B8%87%20%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener">เปิดแผนที่จริง ↗</a>
+      </div>
+      <p class="map-small">ภาพประกอบ ไม่ตามสเกลและทิศทางจริง ใช้นำทางไม่ได้ · บ้านด้งวิลล่า 56/1 ม.2 ต.บางชัน อ.ขลุง จ.จันทบุรี</p>
     </div></section>
     <div class="marquee" aria-hidden="true"><div><span>TUBPONG</span><span>BAAN-DONG</span><span>หมู่บ้านไร้แผ่นดิน</span><span>31 — 02</span><span>TUBPONG</span><span>BAAN-DONG</span></div></div>
     <section class="story" id="story"><div class="container">
@@ -269,7 +283,7 @@
     <section class="closing" id="reminder"><div class="section-kicker">✦ GOOD TIMES, GREAT PEOPLE</div><h2>See you at Baan-Dong.</h2><p>ทริปตุ๊บป่อง · กิน เที่ยว เล่น และมีความสุขไปด้วยกัน ♡</p><a class="primary-button" href="#home" style="margin-top:24px">กลับขึ้นด้านบน <span>↑</span></a></section>
   </main>
   <footer><span>© TUBPONG TRIP · BAAN-DONG VILLA</span><span>MADE FOR OUR LITTLE ADVENTURE ✦</span></footer>
-  <nav class="mobile-nav" aria-label="เมนูบนมือถือ"><a href="#home">หน้าแรก</a><a href="#overview">ข้อมูลทริป</a><a href="#photos">รูป</a><a href="#schedule">กำหนดการ</a></nav>
+  <nav class="mobile-nav" aria-label="เมนูบนมือถือ"><a href="#home">หน้าแรก</a><a href="#overview">ข้อมูลทริป</a><a href="#map">แผนที่</a><a href="#photos">รูป</a><a href="#schedule">กำหนดการ</a></nav>
   <dialog id="lightbox" aria-label="ดูรูปขนาดใหญ่">
     <img alt="">
     <div class="lb-bar"><button type="button" data-step="-1" aria-label="รูปก่อนหน้า">←</button><span></span><button type="button" data-step="1" aria-label="รูปถัดไป">→</button><button type="button" data-close aria-label="ปิด">✕</button></div>
@@ -349,5 +363,6 @@
     addEventListener('scroll', spy, { passive: true }); spy();
   </script>
   <script src="fx.js"></script>
+  <script src="map3d.js"></script>
 </body>
 </html>

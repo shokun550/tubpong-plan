@@ -115,3 +115,16 @@ html.fx .rise.in { opacity: 1; translate: 0 0; }
 }
 .closing.has-sea h2, .closing.has-sea p, .closing.has-sea .section-kicker { text-shadow: 0 2px 18px rgba(2,19,28,.95), 0 0 4px rgba(2,19,28,.7); }
 .closing.has-sea p { color: #fff; }
+
+/* แผนที่ 3D */
+.map-frame { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--glass-line); background: linear-gradient(#0a2633,#0e4257); box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+.map-frame canvas { display: block; width: 100%; height: clamp(380px,62svh,620px); cursor: grab; touch-action: pan-y; }
+.map-frame canvas:active { cursor: grabbing; }
+.map-tools { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 8px; }
+.map-tools button, .map-stops button, .map-stops a { min-width: 44px; min-height: 44px; border-radius: 99px; border: 1px solid var(--glass-line); background: rgba(5,27,35,.82); color: var(--ink); cursor: pointer; font: 500 14px 'Prompt',sans-serif; }
+.map-note { position: absolute; left: 12px; bottom: 12px; right: 12px; margin: 0; width: fit-content; max-width: calc(100% - 24px); padding: 9px 16px; border-radius: 16px; font-size: 13px; background: rgba(5,27,35,.82); pointer-events: none; }
+.map-stops { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.map-stops button, .map-stops a { display: inline-flex; align-items: center; padding: 8px 18px; }
+.map-stops button[aria-pressed="true"] { background: var(--green); color: #07252c; }
+.map-stops a { border-color: rgba(185,242,216,.5); color: var(--green); }
+.map-small { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
