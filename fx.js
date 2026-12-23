@@ -43,6 +43,9 @@
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', request);
   frame();
+  // ขอบฟ้าอยู่ใต้หัวข้อ นับเป็นสัดส่วนจากด้านล่าง
+  sea(hero, () => innerWidth > 820 ? .66 : .74);
+  sea(document.querySelector('.closing'), () => .62);
   if (calm) return;
 
   // kinetic typography: ตัดเป็นคำ (ไม่ตัดเป็นตัวอักษร สระและวรรณยุกต์ไทยจะได้ไม่หลุด)
@@ -104,58 +107,99 @@
     }
   }
 
-  // WebGL: ผิวน้ำ 3D จากจุดแสง คลื่นตามเมาส์ / นิ้ว
-  function sea(host) {
+  // WebGL: ทะเลยามเย็น คลื่นขยับตลอด แตะหรือเลื่อนเมาส์แล้วน้ำกระเพื่อม
+  function sea(host, horizon) {
     const cv = Object.assign(document.createElement('canvas'), { className: 'sea' });
     cv.setAttribute('aria-hidden', 'true');
     const gl = cv.getContext('webgl', { antialias: false });
-    if (!gl) return;
+    if (!gl) return; // ไม่มี WebGL ใช้รูปเดิมต่อ
     const program = gl.createProgram();
     const add = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(program, s); };
-    add(gl.VERTEX_SHADER, `
-      attribute vec2 p; uniform float t, aspect, dpr; uniform vec2 m; varying float h, fade;
-      void main() {
-        float x = p.x * 9.0, z = p.y * 12.0 + 1.6;
-        float d = distance(vec2(p.x, p.y), m);
-        h = sin(x * 1.3 + t) * .16 + sin(z * 1.1 - t * 1.4) * .18 + sin((x + z) * .7 + t * .6) * .12 + sin(d * 26.0 - t * 5.0) * .2 * exp(-d * 5.0);
-        gl_Position = vec4(x / z * 1.5 / max(aspect, .9), (h - 1.5) / z * 1.3 + .12, 0.0, 1.0);
-        gl_PointSize = dpr * (1.2 + 5.0 / z + max(h, 0.0) * 2.5);
-        fade = smoothstep(13.6, 4.0, z);
-      }`);
+    add(gl.VERTEX_SHADER, 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }');
     add(gl.FRAGMENT_SHADER, `
-      precision mediump float; varying float h, fade;
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+      uniform vec2 res, touch; uniform float t, hy;
+      const vec3 SUN = vec3(.33, .13, .935);
+      float hash(vec2 p) { p = fract(p * vec2(.1031, .1137)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
+      // value noise คืนค่า (ความสูง, ความชัน x, ความชัน y)
+      vec3 noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f), du = 6.0 * f * (1.0 - f);
+        float a = hash(i), b = hash(i + vec2(1, 0)), c = hash(i + vec2(0, 1)), d = hash(i + vec2(1, 1));
+        return vec3(a + (b - a) * u.x + (c - a) * u.y + (a - b - c + d) * u.x * u.y,
+                    du * (vec2(b - a, c - a) + (a - b - c + d) * u.yx));
+      }
+      vec3 sky(vec3 d) {
+        float y = max(d.y, 0.0), s = max(dot(d, SUN), 0.0);
+        vec3 c = mix(vec3(.80, .52, .40), vec3(.16, .38, .48), smoothstep(0.0, .17, y));
+        c = mix(c, vec3(.02, .09, .15), smoothstep(.12, .65, y));
+        c += vec3(1.0, .62, .34) * (pow(s, 24.0) * .45 + pow(s, 400.0) * .6);
+        return c + vec3(1.0, .88, .66) * smoothstep(.99935, .99965, s);
+      }
       void main() {
-        float a = smoothstep(.5, .1, length(gl_PointCoord - .5));
-        vec3 c = mix(vec3(.25,.62,.85), vec3(.8,1.0,.9), clamp(h * 1.8 + .4, 0.0, 1.0));
-        gl_FragColor = vec4(c, a * fade * .7);
+        float f = min(res.y * .85, res.x * 1.3), line = hy * res.y;
+        vec2 px = gl_FragCoord.xy - vec2(res.x * .5, line);
+        vec3 col;
+        if (px.y >= 0.0) {
+          col = sky(normalize(vec3(px / f, 1.0)));
+          // ป่าชายเลนไกล ๆ
+          float x = px.x / f;
+          float tree = (.014 + .022 * noise(vec2(x * 7.0, 1.0)).x + .012 * noise(vec2(x * 38.0, 4.0)).x) * smoothstep(-.75, -.15, -x);
+          col = mix(col, vec3(.025, .09, .11), 1.0 - smoothstep(tree * f - 1.0, tree * f + 1.0, px.y));
+        } else {
+          float z = 3.0 * f / max(-px.y, .6);
+          vec2 w = vec2(px.x * z / f, z), g = vec2(0.0);
+          float foot = z * z / (3.0 * f), freq = .28, amp = .55;
+          mat2 turn = mat2(.8, .6, -.6, .8), rot = mat2(1.0, 0.0, 0.0, 1.0);
+          for (int i = 0; i < 6; i++) {
+            float keep = exp(-pow(freq * foot * 1.3, 2.0));
+            vec3 n = noise(rot * w * freq * vec2(.75, 1.35) + vec2(t * (.22 + .09 * float(i)), -t * (.34 + .07 * float(i))));
+            g += (n.yz * vec2(.75, 1.35)) * rot * amp * freq * keep;
+            rot = turn * rot; freq *= 1.85; amp *= .5;
+          }
+          float d = distance(vec2(px.x, -px.y), vec2(touch.x, touch.y)) / f;
+          g += normalize(px + vec2(.001)) * sin(d * 90.0 - t * 7.0) * .22 * exp(-d * 9.0);
+          vec3 nor = normalize(vec3(-g.x, 1.0, -g.y)), v = normalize(vec3(-w.x, 3.0, -w.y));
+          vec3 r = reflect(-v, nor); r.y = abs(r.y);
+          float fres = .03 + .97 * pow(1.0 - max(dot(nor, v), 0.0), 4.0);
+          col = mix(vec3(.012, .105, .135), sky(r), clamp(fres, 0.0, 1.0));
+          col += vec3(1.0, .72, .45) * pow(max(dot(r, SUN), 0.0), 180.0) * .9;
+          col = mix(col, vec3(.38, .34, .33), smoothstep(40.0, 260.0, z));
+        }
+        gl_FragColor = vec4(col + (hash(gl_FragCoord.xy) - .5) / 160.0, 1.0);
       }`);
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    host.append(cv); gl.useProgram(program);
-    const nx = innerWidth < 700 ? 70 : 150, nz = 70, pts = new Float32Array(nx * nz * 2);
-    for (let i = 0, k = 0; i < nx; i++) for (let j = 0; j < nz; j++) { pts[k++] = i / (nx - 1) * 2 - 1; pts[k++] = j / (nz - 1); }
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, pts, gl.STATIC_DRAW);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(program)); return; }
+    host.append(cv); host.classList.add('has-sea'); gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(program, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-    const u = (n) => gl.getUniformLocation(program, n), uT = u('t'), uA = u('aspect'), uD = u('dpr'), uM = u('m');
-    let mx = 9, my = 9, running = false;
+    const u = (n) => gl.getUniformLocation(program, n), uR = u('res'), uT = u('t'), uH = u('hy'), uM = u('touch');
+    const scale = Math.min(devicePixelRatio, 1.5) * .6; // วาดเล็กกว่าจอแล้วขยาย ประหยัดแบต
+    let tx = -9999, ty = -9999, running = false, last = 0;
     host.addEventListener('pointermove', (e) => {
       const r = cv.getBoundingClientRect();
-      mx = (e.clientX - r.left) / r.width * 2 - 1; my = clamp((r.bottom - e.clientY) / r.height);
+      tx = e.clientX - r.left - r.width / 2; ty = e.clientY - r.top - (1 - horizon()) * r.height;
     }, { passive: true });
+    host.addEventListener('pointerleave', () => { tx = ty = -9999; });
+    function paint(seconds) {
+      const w = cv.clientWidth * scale | 0, h = cv.clientHeight * scale | 0;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+      const drift = calm ? 0 : clamp(-cv.getBoundingClientRect().top / h) * .08; // parallax ของขอบฟ้า
+      gl.uniform2f(uR, w, h); gl.uniform1f(uT, seconds); gl.uniform1f(uH, horizon() - drift); gl.uniform2f(uM, tx * scale, ty * scale);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    if (calm) { new ResizeObserver(() => paint(12)).observe(cv); return; } // ลดการเคลื่อนไหว: ภาพนิ่ง
     function draw(ms) {
       if (!running) return;
-      const dpr = Math.min(devicePixelRatio, 1.5), w = cv.clientWidth * dpr | 0, h = cv.clientHeight * dpr | 0;
-      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
-      gl.uniform1f(uT, ms / 1000); gl.uniform1f(uA, w / h); gl.uniform1f(uD, dpr); gl.uniform2f(uM, mx, my);
-      gl.drawArrays(gl.POINTS, 0, nx * nz);
+      if (ms - last > 30) { last = ms; paint(ms / 1000 % 3600); } // ราว 30 เฟรมต่อวินาที
       requestAnimationFrame(draw);
     }
-    new IntersectionObserver(([e]) => { // วาดเฉพาะตอนมองเห็น ประหยัดแบต
+    new IntersectionObserver(([e]) => { // วาดเฉพาะตอนมองเห็น
       const was = running; running = e.isIntersecting;
       if (running && !was) requestAnimationFrame(draw);
     }).observe(cv);
   }
-  sea(hero);
-  sea(document.querySelector('.closing'));
 })();
