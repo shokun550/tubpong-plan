@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#071e27" />
   <meta name="description" content="ทริปตุ๊บป่อง — จากสี่แยกหนองชากสู่ Baan-Dong Villa หมู่บ้านไร้แผ่นดิน พร้อมกำหนดการ 31 ธันวาคม – 2 มกราคม" />
+  <meta property="og:title" content="ทริปตุ๊บป่อง | Baan-Dong Villa" />
+  <meta property="og:description" content="31 ธ.ค. – 2 ม.ค. · กำหนดการทริปหมู่บ้านไร้แผ่นดิน" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8A%3C/text%3E%3C/svg%3E" />
   <title>ทริปตุ๊บป่อง | Baan-Dong Villa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -119,6 +122,52 @@
       .timeline { padding: 25px 19px; } .event { grid-template-columns: 77px 15px 1fr; gap: 9px; min-height: 61px; } .event:not(:last-child)::before { left: 92px; } .event time { font-size: 11px; } .event strong { font-size: 12px; }
       footer { flex-direction: column; text-align: center; }
     }
+    /* live status */
+    .live { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 26px; padding: 12px 18px; border: 1px solid rgba(185,242,216,.35); border-radius: 12px; background: rgba(5,27,35,.6); font-size: 13px; }
+    .live[hidden] { display: none; }
+    .live b { font: 500 19px 'Kanit',sans-serif; color: var(--green); font-variant-numeric: tabular-nums; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .ghost-button { display: inline-flex; align-items: center; padding: 15px 21px; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; font-size: 13px; font-weight: 500; background: rgba(5,27,35,.3); }
+    .ghost-button:hover { background: rgba(255,255,255,.14); }
+    .info-cell a { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .event.done { opacity: .45; }
+    .event.now strong { color: var(--green); }
+    .event.now .dot { background: var(--green); box-shadow: 0 0 0 5px rgba(185,242,216,.18); }
+    .tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: var(--green); color: #07252c; font-size: 11px; font-weight: 600; }
+    .section, .day { scroll-margin-top: 16px; }
+    /* gallery: 2 large + 3 small, no empty cell */
+    .photo-gallery { grid-template-columns: repeat(6, 1fr); }
+    .photo-gallery figure { grid-column: span 2; position: relative; }
+    .photo-gallery figure:nth-child(-n+2) { grid-column: span 3; }
+    .photo-gallery button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
+    .photo-gallery img { transition: transform .4s; }
+    .photo-gallery button:hover img { transform: scale(1.05); }
+    dialog { border: 0; padding: 0; background: transparent; color: var(--ink); max-width: min(1200px,94vw); text-align: center; }
+    dialog::backdrop { background: rgba(2,14,19,.92); }
+    dialog img { display: block; max-width: 100%; max-height: 74vh; margin: 0 auto; border-radius: 10px; }
+    .lb-bar { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 14px; font-size: 13px; }
+    .lb-bar button { min-width: 44px; height: 44px; border-radius: 99px; border: 1px solid rgba(255,255,255,.3); background: rgba(9,36,45,.9); color: var(--ink); cursor: pointer; }
+    /* readability */
+    .desktop-nav, .date-pill { font-size: 13px; }
+    .hero-description, .section-intro, .closing p { font-size: 15px; }
+    .card-content small, .hero-bottom, footer { font-size: 12px; }
+    .info-cell span, .day-desc, .photo-gallery figcaption, .event p, .event time { font-size: 13px; }
+    .event strong, .notice { font-size: 15px; }
+    @media (max-width: 570px) {
+      .date-pill { font-size: 11px; }
+      .eyebrow { font-size: 11px; } .hero-description { font-size: 14px; }
+      .photo-gallery { grid-template-columns: repeat(2, 1fr); }
+      .photo-gallery figure, .photo-gallery figure:nth-child(-n+2) { grid-column: span 1; }
+      .photo-gallery figure:first-child { grid-column: span 2; }
+      .event { grid-template-columns: 84px 15px 1fr; } .event:not(:last-child)::before { left: 99px; }
+      .event time { font-size: 12px; } .event strong { font-size: 14px; }
+    }
+    @media (max-width: 820px) {
+      .mobile-nav { bottom: calc(12px + env(safe-area-inset-bottom)); font-size: 13px; gap: 4px; padding: 5px; }
+      .mobile-nav a { padding: 11px 14px; border-radius: 99px; }
+      .mobile-nav a.active { background: var(--green); color: #07252c; font-weight: 600; }
+      .hero-bottom { display: none; } .hero-inner { padding-bottom: 90px; }
+    }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; } }
   </style>
 </head>
@@ -135,7 +184,8 @@
         <h1 class="hero-logo-heading"><img class="hero-logo" src="images/tubpong-baandong-logo.png" alt="TUBPONG BAANDONG" width="760" height="420" /></h1>
         <div class="hero-subtitle">ทริปตุ๊บป่อง 🌊<br>หมู่บ้านไร้แผ่นดิน</div>
         <p class="hero-description">จากสี่แยกหนองชาก สู่ Baan-Dong Villa — ออกเดินทางด้วยกัน กินข้าว ทำกิจกรรม ล่องเรือ และเก็บความทรงจำดี ๆ ระหว่างทาง</p>
-        <a class="primary-button" href="#schedule">ดูแพลนเที่ยว <span aria-hidden="true">↗</span></a>
+        <div class="live" id="live" role="status" hidden></div>
+        <div class="hero-actions"><a class="primary-button" href="#schedule">ดูแพลนเที่ยว <span aria-hidden="true">↗</span></a><a class="ghost-button" id="share" href="#home">แชร์ให้เพื่อน</a></div>
       </div>
       <div class="hero-gallery">
         <div class="cards-heading"><strong>Our little adventure</strong><small>03 MOMENTS TO REMEMBER</small></div>
@@ -153,8 +203,8 @@
       <div class="section-kicker">✦ TRIP OVERVIEW</div><h2>ออกไปเที่ยวด้วยกัน</h2>
       <p class="section-intro">ทริปตุ๊บป่อง — จากสี่แยกหนองชาก ไป Baan-Dong Villa หมู่บ้านไร้แผ่นดิน</p>
       <div class="info-strip">
-        <div class="info-cell"><span>📍 จุดเริ่มต้น</span><strong>สี่แยกหนองชาก</strong></div>
-        <div class="info-cell"><span>🏡 จุดหมาย</span><strong>Baan-Dong Villa</strong></div>
+        <div class="info-cell"><span>📍 จุดเริ่มต้น</span><strong>สี่แยกหนองชาก</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B9%81%E0%B8%A2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%81" target="_blank" rel="noopener">ค้นหาในแผนที่ ↗</a></div>
+        <div class="info-cell"><span>🏡 จุดหมาย</span><strong>Baan-Dong Villa</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Baan%20Dong%20Villa%20%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B9%89%E0%B8%87" target="_blank" rel="noopener">ค้นหาในแผนที่ ↗</a></div>
         <div class="info-cell"><span>📅 ช่วงเวลา</span><strong>31 ธ.ค. – 2 ม.ค.</strong></div>
       </div>
     </div></section>
@@ -162,11 +212,11 @@
       <div class="section-kicker">✦ OUR STAY</div><h2>บรรยากาศทริป</h2>
       <p class="section-intro">ภาพที่เราเลือกไว้สำหรับทริปตุ๊บป่อง</p>
       <div class="photo-gallery">
-        <figure><img src="images/day-1.jpg" alt="วิวผืนน้ำและกิจกรรมกลางแจ้ง" loading="lazy"><figcaption>วิวระหว่างทริป</figcaption></figure>
-        <figure><img src="images/day-2.jpg" alt="ด้านหน้าที่พัก Baan Dong Villa" loading="lazy"><figcaption>Baan-Dong Villa</figcaption></figure>
-        <figure><img src="images/villa.jpg" alt="ห้องพักเตียงคู่" loading="lazy"><figcaption>ห้องพัก</figcaption></figure>
-        <figure><img src="images/activity.jpg" alt="อาหารทะเลหลากหลายเมนู" loading="lazy"><figcaption>อาหารทะเล</figcaption></figure>
-        <figure><img src="images/hero.jpg" alt="ป้าย Baan Dong Villa" loading="lazy"><figcaption>มุมบ้านพัก</figcaption></figure>
+        <figure><button type="button" aria-label="ขยายรูป"><img src="images/day-1.jpg" alt="วิวผืนน้ำและกิจกรรมกลางแจ้ง" loading="lazy"></button><figcaption>วิวระหว่างทริป</figcaption></figure>
+        <figure><button type="button" aria-label="ขยายรูป"><img src="images/day-2.jpg" alt="ด้านหน้าที่พัก Baan Dong Villa" loading="lazy"></button><figcaption>Baan-Dong Villa</figcaption></figure>
+        <figure><button type="button" aria-label="ขยายรูป"><img src="images/villa.jpg" alt="ห้องพักเตียงคู่" loading="lazy"></button><figcaption>ห้องพัก</figcaption></figure>
+        <figure><button type="button" aria-label="ขยายรูป"><img src="images/activity.jpg" alt="อาหารทะเลหลากหลายเมนู" loading="lazy"></button><figcaption>อาหารทะเล</figcaption></figure>
+        <figure><button type="button" aria-label="ขยายรูป"><img src="images/hero.jpg" alt="ป้าย Baan Dong Villa" loading="lazy"></button><figcaption>มุมบ้านพัก</figcaption></figure>
       </div>
     </div></section>
     <section class="section" id="schedule" style="padding-top:30px"><div class="container">
@@ -203,6 +253,84 @@
     <section class="closing" id="reminder"><div class="section-kicker">✦ GOOD TIMES, GREAT PEOPLE</div><h2>See you at Baan-Dong.</h2><p>ทริปตุ๊บป่อง · กิน เที่ยว เล่น และมีความสุขไปด้วยกัน ♡</p><a class="primary-button" href="#home" style="margin-top:24px">กลับขึ้นด้านบน <span>↑</span></a></section>
   </main>
   <footer><span>© TUBPONG TRIP · BAAN-DONG VILLA</span><span>MADE FOR OUR LITTLE ADVENTURE ✦</span></footer>
-  <nav class="mobile-nav" aria-label="เมนูบนมือถือ"><a href="#home">หน้าแรก</a><a href="#overview">ข้อมูลทริป</a><a href="#schedule">กำหนดการ</a></nav>
+  <nav class="mobile-nav" aria-label="เมนูบนมือถือ"><a href="#home">หน้าแรก</a><a href="#overview">ข้อมูลทริป</a><a href="#photos">รูป</a><a href="#schedule">กำหนดการ</a></nav>
+  <dialog id="lightbox" aria-label="ดูรูปขนาดใหญ่">
+    <img alt="">
+    <div class="lb-bar"><button type="button" data-step="-1" aria-label="รูปก่อนหน้า">←</button><span></span><button type="button" data-step="1" aria-label="รูปถัดไป">→</button><button type="button" data-close aria-label="ปิด">✕</button></div>
+  </dialog>
+  <script>
+    // ---- กำหนดการสด: เวลาไทย (UTC+7) ----
+    const dates = { 'day-31': '2026-12-31', 'day-1': '2027-01-01', 'day-2': '2027-01-02' };
+    const events = [];
+    for (const [id, date] of Object.entries(dates)) {
+      for (const el of document.querySelectorAll('#' + id + ' .event')) {
+        const start = el.querySelector('time').textContent.split('–')[0];
+        events.push({ el, start: Date.parse(date + 'T' + start + ':00+07:00'), name: el.querySelector('strong').textContent });
+      }
+    }
+    const live = document.getElementById('live');
+    const tripEnd = Date.parse('2027-01-02T12:00:00+07:00');
+    function left(ms) {
+      const m = Math.ceil(ms / 60000), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+      return (d ? d + ' วัน ' : '') + (h ? h + ' ชม. ' : '') + (m % 60) + ' นาที';
+    }
+    function tick() {
+      const now = Date.now();
+      let cur = -1;
+      events.forEach((e, i) => { if (e.start <= now) cur = i; });
+      if (now >= tripEnd) cur = events.length;
+      events.forEach((e, i) => {
+        e.el.classList.toggle('done', i < cur);
+        e.el.classList.toggle('now', i === cur);
+        e.el.querySelector('.tag')?.remove();
+        if (i === cur) e.el.querySelector('strong').insertAdjacentHTML('beforeend', '<span class="tag">ตอนนี้</span>');
+      });
+      live.replaceChildren();
+      const add = (tag, text) => { const n = document.createElement(tag); n.textContent = text; live.append(n); };
+      const next = events[cur + 1];
+      if (cur < 0) { add('span', 'อีก'); add('b', left(events[0].start - now)); add('span', 'ออกลุย'); }
+      else if (now >= tripEnd) add('span', 'ทริปจบแล้ว ขอบคุณที่ไปด้วยกัน ♡');
+      else if (next) { add('span', 'ถัดไป: ' + next.name); add('b', 'อีก ' + left(next.start - now)); }
+      else add('span', 'ตอนนี้: ' + events[cur].name);
+      live.hidden = false;
+    }
+    tick(); setInterval(tick, 30000);
+
+    // ---- แชร์ ----
+    document.getElementById('share').addEventListener('click', async (ev) => {
+      ev.preventDefault();
+      const btn = ev.currentTarget, url = location.href.split('#')[0];
+      try {
+        if (navigator.share) await navigator.share({ title: document.title, url });
+        else { await navigator.clipboard.writeText(url); btn.textContent = 'คัดลอกลิงก์แล้ว ✓'; }
+      } catch (err) { if (err.name !== 'AbortError') btn.textContent = 'คัดลอกลิงก์จากแถบที่อยู่ได้เลย'; }
+    });
+
+    // ---- ดูรูปใหญ่ ----
+    const box = document.getElementById('lightbox');
+    const photos = [...document.querySelectorAll('.photo-gallery figure')];
+    let at = 0;
+    function show(i) {
+      at = (i + photos.length) % photos.length;
+      const src = photos[at].querySelector('img'), img = box.querySelector('img');
+      img.src = src.src; img.alt = src.alt;
+      box.querySelector('span').textContent = photos[at].querySelector('figcaption').textContent + ' · ' + (at + 1) + '/' + photos.length;
+    }
+    photos.forEach((f, i) => f.querySelector('button').addEventListener('click', () => { show(i); box.showModal(); }));
+    box.addEventListener('click', (e) => {
+      if (e.target === box || e.target.closest('[data-close]')) box.close();
+      const b = e.target.closest('[data-step]'); if (b) show(at + Number(b.dataset.step));
+    });
+    box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+
+    // ---- ไฮไลต์เมนูมือถือ ----
+    const links = [...document.querySelectorAll('.mobile-nav a')];
+    function spy() {
+      let id = 'home';
+      for (const a of links) if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4) id = a.hash.slice(1);
+      links.forEach(a => a.classList.toggle('active', a.hash === '#' + id));
+    }
+    addEventListener('scroll', spy, { passive: true }); spy();
+  </script>
 </body>
 </html>
