@@ -170,6 +170,7 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; } }
   </style>
+  <link rel="stylesheet" href="fx.css" />
 </head>
 <body>
   <div class="hero" id="home">
@@ -206,9 +207,24 @@
         <div class="info-cell"><span>📍 จุดเริ่มต้น</span><strong>สี่แยกหนองชาก</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B9%81%E0%B8%A2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%81" target="_blank" rel="noopener">ค้นหาในแผนที่ ↗</a></div>
         <div class="info-cell"><span>🏡 จุดหมาย</span><strong>Baan-Dong Villa</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Baan%20Dong%20Villa%20%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B9%89%E0%B8%87" target="_blank" rel="noopener">ค้นหาในแผนที่ ↗</a></div>
         <div class="info-cell"><span>📅 ช่วงเวลา</span><strong>31 ธ.ค. – 2 ม.ค.</strong></div>
+        <div class="info-cell warn"><span>⏰ ห้ามพลาด</span><strong>2 ม.ค. กลับฝั่ง 10:30</strong><span style="margin:8px 0 0">เลทปรับชั่วโมงละ 1,000 บาท</span></div>
       </div>
     </div></section>
-    <section class="section" id="photos" style="padding-top: 10px"><div class="container">
+    <div class="marquee" aria-hidden="true"><div><span>TUBPONG</span><span>BAAN-DONG</span><span>หมู่บ้านไร้แผ่นดิน</span><span>31 — 02</span><span>TUBPONG</span><span>BAAN-DONG</span></div></div>
+    <section class="story" id="story"><div class="container">
+      <div class="section-kicker">✦ THE STORY</div><h2>สามวัน บนผืนน้ำ</h2>
+      <div class="story-grid">
+        <div class="stage"><img src="images/activity.jpg" alt="อาหารทะเลหลากหลายเมนู" class="on"><img src="images/day-1.jpg" alt="ผืนน้ำและเรือพายระหว่างทาง"><img src="images/day-2.jpg" alt="ด้านหน้าบ้านพัก Baan Dong Villa"><img src="images/hero.jpg" alt="ป้าย Baan Dong Villa ยามเย็น"><img src="images/villa.jpg" alt="ห้องพักเตียงคู่"><div class="route" aria-hidden="true"><div class="route-line"><i></i><b>🛶</b></div><small><span>สี่แยกหนองชาก</span><span>บ้านด้ง · กลับบ้าน</span></small></div></div>
+        <div>
+          <article class="chapter"><div class="chapter-card"><time>31 ธ.ค. · 16:00</time><h3>เตรียมเสบียง</h3><p>เริ่มจากซื้อของที่แม็คโคร เตรียมอาหารและของที่ต้องใช้</p></div></article>
+          <article class="chapter"><div class="chapter-card"><time>1 ม.ค. · 09:00 – 13:30</time><h3>ล้อหมุน แล้วลงเรือ</h3><p>ออกเดินทาง แวะกินข้าวเช้า ต่อไปบ้านด้ง แล้วขึ้นเรือที่ท่าเรือ</p></div></article>
+          <article class="chapter"><div class="chapter-card"><time>1 ม.ค. · 14:00 – 18:00</time><h3>ถึงบ้านด้ง</h3><p>พักตามสบาย แล้วขึ้นเรือเล่นกิจกรรมตอนสี่โมงเย็น</p></div></article>
+          <article class="chapter"><div class="chapter-card"><time>1 ม.ค. · 18:30 – ดึก</time><h3>มื้อใหญ่ และของขวัญ</h3><p>เต้ กาย โอม ทำกับข้าว กินด้วยกัน จับของขวัญ 🎁 แล้วฟรีสไตล์</p></div></article>
+          <article class="chapter"><div class="chapter-card"><time>2 ม.ค. · 07:00 – 11:00</time><h3>เช้าเบา ๆ ก่อนกลับ</h3><p>กินมื้อเช้า เดินรอบชุมชน แล้วกลับฝั่ง 10:30 ห้ามเลท</p></div></article>
+        </div>
+      </div>
+    </div></section>
+    <section class="section" id="photos"><div class="container">
       <div class="section-kicker">✦ OUR STAY</div><h2>บรรยากาศทริป</h2>
       <p class="section-intro">ภาพที่เราเลือกไว้สำหรับทริปตุ๊บป่อง</p>
       <div class="photo-gallery">
@@ -332,5 +348,6 @@
     }
     addEventListener('scroll', spy, { passive: true }); spy();
   </script>
+  <script src="fx.js"></script>
 </body>
 </html>
